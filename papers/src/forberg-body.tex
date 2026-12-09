@@ -1,0 +1,118 @@
+\paperhead{Periodic limits of fractional parts in power sums between consecutive perfect powers}{For a question posed by Richard R. Forberg, we approximate the sum of the \(p/q\) powers of the integers strictly between consecutive \(q\)th powers by a rational polynomial. Its coefficients determine a period for the limiting fractional parts, and a signed error bound resolves the discontinuity at integers. We obtain eventual formulas for the floor, ceiling and nearest integer. The exponent \(5/2\) gives an eight-term pattern and an exact floor for every block. Fifth roots give a three-term pattern containing the limit \(1\).}
+
+\section*{1\quad The question and the limiting pattern}
+Fix positive integers \(p,q\) with \(q\ge2\). For \(n\ge1\) put
+\[
+ S_{p,q}(n)=\sum_{n^q<k<(n+1)^q}k^{p/q},\qquad
+ \{x\}=x-\lfloor x\rfloor .
+\]
+The strict inequalities follow Forberg's convention in OEIS A247112 [1]. Including either endpoint adds an integer, since the endpoint values are \(n^p\) and \((n+1)^p\). Forberg recorded the limit \(1/40\) for exponent \(3/2\) and asked whether positive rational powers generally produce repeating patterns of rational limits and exact rules for the rounded sums.
+
+There are earlier results for roots. Bélanger [2, pp.~63--67] proved the square-root floor formula \(n(2n+1)\) and fractional-part limit \(1/6\). On p.~67 he also stated an Euler--Maclaurin polynomial approximation for the reciprocal exponents \(1/q\). Awasthi and Mishra [3, Thm.~1] give the square-root floor as \((n+1)(2n+1)\) when both endpoints are included. We use the classical Euler--Maclaurin formula [4] directly for the exponent \(p/q\).
+
+\noindent\textbf{Theorem.} There is a polynomial \(P\in\mathbb Q[X]\) such that \(S_{p,q}(n)-P(n)\to0\). If \(D\) is any positive common denominator of its coefficients, then for each \(0\le r<D\) there is \(L_r\in\mathbb Q\cap[0,1]\) such that
+\[
+                  \lim_{m\to\infty}\{S_{p,q}(Dm+r)\}=L_r. \tag{1}
+\]
+For \(q\nmid p\), the explicit polynomial and first error term in Section~2 determine all the \(L_r\). The floor, ceiling and nearest integer each agree, for all sufficiently large \(n\), with a rational-coefficient polynomial on each residue class modulo \(D\).
+
+If \(q\mid p\), every summand is an integer and the finite power-sum formula gives an exact rational polynomial in \(n\). Thus (1) holds with all \(L_r=0\), and all three rounding operations give the same polynomial. In what follows assume \(q\nmid p\).
+
+\newpage
+\section*{2\quad The polynomial and the sign of the error}
+Write \(\alpha=p/q\) and \(d_h(n)=(n+1)^h-n^h\) for any integer \(h\). For \(j\ge1\) define
+\[
+ e_j=p-q(2j-1),\qquad
+ c_j=\frac{B_{2j}}{(2j)!}\prod_{\ell=0}^{2j-2}(\alpha-\ell),
+ \qquad J=\min\{j\ge1:e_j<0\},
+\]
+where \(B_2=1/6,\ B_4=-1/30,\ldots\) are the Bernoulli numbers. Define the polynomial
+\[
+ P(n)=\frac{q}{p+q}d_{p+q}(n)
+       -\frac{(n+1)^p+n^p}{2}
+       +\sum_{j=1}^{J-1}c_jd_{e_j}(n).                         \tag{2}
+\]
+Every exponent in (2) is nonnegative, and every coefficient is rational. Its degree is \(p+q-1\). The first term omitted from (2) gives the asymptotic formula
+\[
+ S_{p,q}(n)-P(n)=c_Je_J n^{e_J-1}+O_{p,q}(n^{e_J-2}).        \tag{3}
+\]
+
+\noindent\textbf{Proof.} Apply Euler--Maclaurin [4, Eq.~2.10.1] to \(f(x)=x^\alpha\) from \(a=n^q\) to \(b=(n+1)^q\), retaining derivative terms through order \(2J-1\). Subtract \(f(a)+f(b)\) to remove both endpoints. The integral is \(q\,d_{p+q}(n)/(p+q)\), the endpoint term is \(-(f(a)+f(b))/2\), and the \(j\)th derivative correction is \(c_jd_{e_j}(n)\). The remainder integrates \(f^{(2J+2)}\) against a bounded kernel. Hence
+\[
+ |R|\le C_J(b-a)\sup_{a\le x\le b}|f^{(2J+2)}(x)|
+      =O_{p,q}(n^{p-q(2J+2)+q-1})
+      =O_{p,q}(n^{e_J-2q-1}).
+\]
+Since \(d_{e_J}(n)=e_Jn^{e_J-1}+O(n^{e_J-2})\), this proves (3). The even Bernoulli numbers are nonzero, \(\alpha\) is nonintegral and \(e_J<0\), so \(c_Je_J\ne0\). The error consequently has a fixed sign for every sufficiently large \(n\).
+
+\noindent\textbf{A bound for every block.} In fact the error \(t_n=S_{p,q}(n)-P(n)\) has that sign for every \(n\ge1\), and
+\[
+             0<|t_n|\le 2|c_J|\,|d_{e_J}(n)| .                 \tag{4}
+\]
+Apply the same summation formula one term earlier. With \(B_{2J}(u)\) the Bernoulli polynomial, the error is exactly
+\[
+  t_n=\frac{B_{2J}}{(2J)!}\int_a^b
+       \left(1-\frac{B_{2J}(\{x\})}{B_{2J}}\right)f^{(2J)}(x)\,dx .
+\]
+By the Fourier series [4, Eq.~24.8.1], the ratio is a weighted average of \(\cos(2\pi kx)\), \(k\ge1\), with positive weights proportional to \(k^{-2J}\). The kernel in parentheses lies in \([0,2]\) and is positive away from integers. The derivative has constant nonzero sign. Replacing the kernel by \(1\) gives exactly \(c_Jd_{e_J}(n)\) by integration, proving (4) and the sign assertion.
+
+\newpage
+\section*{3\quad From the error term to an ordinary fractional part}
+Since \(DP\in\mathbb Z[X]\), the binomial theorem gives \(P(n+D)-P(n)\in\mathbb Z\). Put \(u_r=\{P(r)\}\) and \(\eta=\operatorname{sign}(c_Je_J)\). Along the class \(r\), the polynomial always has fractional part \(u_r\). By (3), the limits in (1) are
+\[
+ L_r=\begin{cases}
+ u_r,&0<u_r<1,\\
+ 0,&u_r=0\ \text{and}\ \eta=+1,\\
+ 1,&u_r=0\ \text{and}\ \eta=-1 .
+ \end{cases}                                                    \tag{5}
+\]
+This proves (1) for ordinary fractional parts. The table can repeat before all \(D\) classes have been traversed, so its least period divides \(D\).
+
+For rounding, write \(P(n)=m_n+u_r\) with \(m_n\in\mathbb Z\) on that class. The correction to \(m_n\) for the floor is \(\lfloor u_r+t_n\rfloor\). This is eventually zero unless \(u_r=0\) and \(\eta=-1\), in which case it is \(-1\). For the ceiling the correction is \(\lceil u_r+t_n\rceil\), and for nearest-integer rounding it is \(\lfloor u_r+1/2+t_n\rfloor\). Both are eventually constant, even when \(u_r=0\) or \(1/2\), since \(t_n\to0\) with fixed nonzero sign. Thus each rounded sequence equals \(P(n)\) plus a class-dependent rational constant for all large \(n\). This also gives an integer-coefficient linear recurrence. If \(Ea(n)=a(n+1)\), then \((E^D-1)^{p+q}a(n)=0\) eventually, by finite differences on each class.
+
+\section*{4\quad An eight-term cycle and an exact floor}
+For \((p,q)=(5,2)\) the polynomial and the global bound (4) read
+\[
+  P(n)=\frac27d_7(n)-\frac{(n+1)^5+n^5}{2}+\frac5{24}d_3(n),
+  \qquad 0<t_n\le\frac1{192n(n+1)} .
+\]
+Modulo \(1\), this polynomial is \(5n(n+1)/8-1/168\). Indeed, \(d_7(n)-1\) is divisible by \(7\) by the binomial theorem, \((n+1)^5+n^5\) is odd, and \(d_3(n)=3n(n+1)+1\). For \(n=0,\ldots,7\) modulo \(8\), the limiting fractional parts are respectively
+\[
+              \frac1{168}(167,\,41,\,125,\,83,\,83,\,125,\,41,\,167).
+\]
+The table has least period eight. Every polynomial value lies at least \(1/168\) below the next integer, while \(t_n\le1/384<1/168\) for \(n\ge1\). Hence \(\lfloor S_{5,2}(n)\rfloor=\lfloor P(n)\rfloor\) for every \(n\ge1\).
+
+\newpage
+\section*{5\quad A constant limit and a limit at the boundary}
+
+\noindent\textbf{The exponent \(3/2\).} Substitution in (2) and (3) gives
+\[
+ P(n)=2n^4+3n^3+\frac{5n^2+n}{2}+\frac1{40},
+ \qquad S_{3,2}(n)-P(n)=-\frac{1}{640n^4}+O(n^{-5}).
+\]
+The term \((5n^2+n)/2\) is an integer for every \(n\). Hence the fractional parts tend to \(1/40\) on the whole sequence, recovering Forberg's example [1].
+
+\noindent\textbf{Fifth roots.} For \((p,q)=(1,5)\), formulas (2) and (3) become
+\[
+ P(n)=\frac56\big((n+1)^6-n^6\big)-n-\frac12,\qquad
+ S_{1,5}(n)-P(n)=-\frac{1}{15n^5}+O(n^{-6}).
+\]
+For \(n=0,\ldots,5\), the sixth powers modulo \(6\) are \(0,1,4,3,4,1\). Their successive differences, including the return to \(0\), repeat \(1,3,5\) modulo \(6\). The polynomial is therefore integral for \(n\equiv1\pmod3\). Its negative error makes the fractional part approach \(1\) from below on that class. In order of \(n\bmod3=0,1,2\), the three limits are
+\[
+                      \frac13,\qquad 1,\qquad \frac23.
+\]
+All three are distinct, so the least period here is exactly three.
+
+\noindent\textbf{Nonpositive exponents.} The open-interval definition also makes sense for \(p\le0\). At \(p=0\) it simply counts the integers in the block. If \(-q<p<0\), put \(Q(n)=q\,d_{p+q}(n)/(p+q)\). The integral and endpoint terms in Euler--Maclaurin give
+\[
+ S_{p,q}(n)=Q(n)-n^p+O_{p,q}(n^{p-1}).
+\]
+Indeed the half-sum of the endpoint values is \(n^p+O(n^{p-1})\), and the remainder is \(O((b-a)\sup|f''|)=O(n^{p-q-1})\). Thus \(S_{p,q}(n)\) approaches a rational polynomial from below, and the residue-class and rounding arguments apply. Finally if \(p\le-q\), there are \(\sim qn^{q-1}\) terms and each is \(n^p(1+O_{p,q}(1/n))\) uniformly. The positive sum tends to zero, as does its fractional part.
+
+\section*{References}
+\begingroup\small
+\refitem{1}{Richard R. Forberg. \href{https://oeis.org/A247112}{OEIS A247112}, comments on fractional power sums. 2 December 2014.}
+\refitem{2}{Marco Bélanger. \href{https://www.amq.math.ca/wp-content/uploads/bulletin/archives/1979-2-part8.pdf}{\textit{Propriété des sommations d'irrationnels}}. Bulletin de l'Association mathématique du Québec \textbf{19}(2) (1979), 63--67.}
+\refitem{3}{Amrit Awasthi and Sapna Mishra. \href{https://doi.org/10.1080/00255572.2025.2600800}{\textit{On sum of qth roots of integers partitioned by the pth powers}}. The Mathematical Gazette \textbf{110} (577) (2026), 116--121.}
+\refitem{4}{NIST Digital Library of Mathematical Functions. \href{https://dlmf.nist.gov/2.10.E1}{Euler--Maclaurin formula, Eq.~2.10.1}, \href{https://dlmf.nist.gov/2.10.E7}{power-sum expansion, Eq.~2.10.7}, and \href{https://dlmf.nist.gov/24.8.E1}{Bernoulli Fourier series, Eq.~24.8.1}.}
+\endgroup

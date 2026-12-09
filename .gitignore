@@ -1,0 +1,5 @@
+**/.lake/
+papers/src/*.aux
+papers/src/*.log
+papers/src/*.out
+papers/src/*.pdf

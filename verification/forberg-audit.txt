@@ -1,0 +1,51 @@
+Forberg.forberg_any_denominator (p q : ℕ) (hq : 0 < q) :
+  ∃ P,
+    Filter.Tendsto (fun n => Forberg.blockSum p q n - ↑(Polynomial.eval (↑n) P)) Filter.atTop (nhds 0) ∧
+      ∀ (D : ℕ),
+        0 < D →
+          (∀ (j : ℕ), (P.coeff j).den ∣ D) →
+            ∀ (r : ℕ),
+              ∃ L a b c,
+                0 ≤ L ∧
+                  L ≤ 1 ∧
+                    Filter.Tendsto (fun m => Int.fract (Forberg.blockSum p q (D * m + r))) Filter.atTop (nhds ↑L) ∧
+                      ∀ᶠ (m : ℕ) in Filter.atTop,
+                        ↑⌊Forberg.blockSum p q (D * m + r)⌋ = Polynomial.eval (↑(D * m + r)) P + a ∧
+                          ↑⌈Forberg.blockSum p q (D * m + r)⌉ = Polynomial.eval (↑(D * m + r)) P + b ∧
+                            ↑⌊Forberg.blockSum p q (D * m + r) + 1 / 2⌋ = Polynomial.eval (↑(D * m + r)) P + c
+Forberg.forberg_signed_periodic (p : ℤ) (q : ℕ) (hq : 0 < q) :
+  ∃ D,
+    0 < D ∧
+      ∀ (r : ℕ),
+        ∃ L,
+          0 ≤ L ∧
+            L ≤ 1 ∧ Filter.Tendsto (fun m => Int.fract (Forberg.signedBlock p q (D * m + r))) Filter.atTop (nhds ↑L)
+Forberg.forberg_recurrence (p q : ℕ) (hq : 0 < q) :
+  ∃ D L,
+    0 < D ∧
+      0 < L ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          Forberg.recurrenceAt (fun i => ⌊Forberg.blockSum p q i⌋) D L n ∧
+            Forberg.recurrenceAt (fun i => ⌈Forberg.blockSum p q i⌉) D L n ∧
+              Forberg.recurrenceAt (fun i => ⌊Forberg.blockSum p q i + 1 / 2⌋) D L n
+Forberg.approximation_degree (p q : ℕ) (hq : 2 ≤ q) (P : Polynomial ℚ)
+  (ht : Filter.Tendsto (fun n => Forberg.blockSum p q n - ↑(Polynomial.eval (↑n) P)) Filter.atTop (nhds 0)) :
+  P.natDegree = p + q - 1 ∧ P.leadingCoeff = ↑q
+Forberg.forberg_recurrence_order (p q : ℕ) (hq : 2 ≤ q) :
+  ∃ D,
+    0 < D ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        Forberg.recurrenceAt (fun i => ⌊Forberg.blockSum p q i⌋) D (p + q) n ∧
+          Forberg.recurrenceAt (fun i => ⌈Forberg.blockSum p q i⌉) D (p + q) n ∧
+            Forberg.recurrenceAt (fun i => ⌊Forberg.blockSum p q i + 1 / 2⌋) D (p + q) n
+'Forberg.forberg_any_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forberg.forberg_signed_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forberg.forberg_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forberg.approximation_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forberg.forberg_recurrence_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forberg.five_exact_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forberg.five_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forberg.five_least_period' depends on axioms: [propext]
+'Forberg.fifth_root_three_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forberg.three_first_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 193 declarations in Forberg. Axiom dependencies: [propext, Quot.sound, Classical.choice].
